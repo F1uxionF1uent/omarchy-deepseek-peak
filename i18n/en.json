@@ -1,0 +1,21 @@
+{
+  "tooltip.peak": "DeepSeek: peak hours · ends %1 (%2 left)",
+  "tooltip.offpeak": "DeepSeek: off-peak · next peak %1 (in %2)",
+  "duration.hoursMinutes": "%1h %2m",
+  "duration.hours": "%1h",
+  "duration.minutes": "%1m",
+  "popup.title": "DeepSeek peak hours",
+  "popup.status.peak": "Peak hours",
+  "popup.status.offpeak": "Off-peak",
+  "popup.peakUntil": "Ends at %1 · %2 left",
+  "popup.nextPeak": "Next peak %1 · in %2",
+  "popup.scheduleTitle": "Schedule (Tehran time)",
+  "popup.weekdays": "Mon–Fri",
+  "popup.rangeJoin": "%1 and %2",
+  "popup.utc": "UTC: Mon–Fri, 01:00–04:00 and 06:00–10:00",
+  "notify.title": "DeepSeek peak hours",
+  "notify.startIn10": "Peak hours start in 10 minutes (%1).",
+  "notify.startIn5": "Peak hours start in 5 minutes (%1).",
+  "notify.endIn10": "Peak hours end in 10 minutes (%1).",
+  "notify.endIn5": "Peak hours end in 5 minutes (%1)."
+}

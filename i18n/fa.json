@@ -1,0 +1,21 @@
+{
+  "tooltip.peak": "دیپ‌سیک: اوج مصرف · پایان %1 (%2 مانده)",
+  "tooltip.offpeak": "دیپ‌سیک: خارج از اوج · اوج بعدی %1 (تا %2 دیگر)",
+  "duration.hoursMinutes": "%1 ساعت و %2 دقیقه",
+  "duration.hours": "%1 ساعت",
+  "duration.minutes": "%1 دقیقه",
+  "popup.title": "ساعات اوج مصرف دیپ‌سیک",
+  "popup.status.peak": "اوج مصرف",
+  "popup.status.offpeak": "خارج از اوج",
+  "popup.peakUntil": "تا %1 ادامه دارد · %2 مانده",
+  "popup.nextPeak": "اوج بعدی %1 · تا %2 دیگر",
+  "popup.scheduleTitle": "زمان‌بندی (به وقت تهران)",
+  "popup.weekdays": "دوشنبه تا جمعه",
+  "popup.rangeJoin": "%1 و %2",
+  "popup.utc": "UTC: دوشنبه تا جمعه، ۰۱:۰۰–۰۴:۰۰ و ۰۶:۰۰–۱۰:۰۰",
+  "notify.title": "ساعات اوج مصرف دیپ‌سیک",
+  "notify.startIn10": "۱۰ دقیقه دیگر (%1) وارد ساعات اوج مصرف می‌شویم.",
+  "notify.startIn5": "۵ دقیقه دیگر (%1) وارد ساعات اوج مصرف می‌شویم.",
+  "notify.endIn10": "۱۰ دقیقه دیگر (%1) از ساعات اوج مصرف خارج می‌شویم.",
+  "notify.endIn5": "۵ دقیقه دیگر (%1) از ساعات اوج مصرف خارج می‌شویم."
+}
