@@ -35,7 +35,11 @@ Know the reference pricing window before you start a long AI session.
 
 <img src="assets/bar-preview.png" width="280" alt="Actual 1.2.0 Omarchy bar preview, off-peak whale icon">
 
-Actual 1.2.0 bar-render check using Omarchy’s preview tool. [Original desktop screenshot (1.0.0)](preview.png). The generated cover is not a representation of the running UI.
+Actual 1.2.0 bar-render check using Omarchy’s preview tool.
+
+<img src="assets/popup-preview.png" width="420" alt="Actual QML popup rendered with the New York time zone, timeline, upcoming windows, alert and clock settings">
+
+Controlled offscreen render of the actual QML panel with a fixed example instant (2027-01-04T02:30Z), New York display timezone and alerts off. It is not a live billing screenshot. [Original desktop screenshot (1.0.0)](preview.png). The generated cover is not a representation of the running UI.
 
 ## Install
 
