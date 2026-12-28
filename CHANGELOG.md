@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.2.0 (development)
+- Minimal one-line hover: current status and confirmed transition countdown; details remain in the popup.
 - Global IANA timezone picker; defaults to host, uses system timezone database with DST and fractional offsets.
 - Selectable 12/24-hour clock and notification directions.
 - Elapsed 24-hour timeline and three upcoming peak windows in the selected zone.

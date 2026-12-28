@@ -14,7 +14,7 @@ const context={Peak,Zone,selectedZone:"system",wallZone:"system",alertMode:"both
   nowMs:0,peakState:null,strings:{t:string},durationText:()=>"...",formatDayClock:()=>"...",
   wall:()=>({}),events:[],fire:(key,title,body)=>context.events.push(key)}
 vm.createContext(context)
-vm.runInContext(["checkNotifications","currentStatusLabel","calendarNote"].map(source).join("\n"),context)
+vm.runInContext(["checkNotifications","currentStatusLabel","calendarNote","tooltipLabel"].map(source).join("\n"),context)
 function warnings(time,mode="both",valid=true){
  context.events.length=0
  context.nowMs=Date.parse(time);context.peakState=Peak.status(context.nowMs)
@@ -38,3 +38,19 @@ assert.equal(String(context.calendarNote(Peak.status(Date.parse("2027-12-31T10:0
 assert.equal(String(context.currentStatusLabel(Peak.status(Date.parse("2028-01-03T09:00:00Z")))),"popup.status.estimatedPeak")
 assert.equal(String(context.calendarNote(Peak.status(Date.parse("2101-01-03T09:00:00Z")))),"calendar.unavailable")
 console.log("16 warning/label cases passed (host mocked); bilingual key check passed")
+
+// The minimal hover has one status and one duration, not popup/date/zone details.
+for (const [time, expected] of [
+ ["2027-01-04T02:00:00Z", "tooltip.countdownPeak:popup.status.peak:..."],
+ ["2027-01-04T00:00:00Z", "tooltip.countdownOffpeak:popup.status.offpeak:..."],
+ ["2027-12-31T10:00:00Z", "popup.status.offpeak"],
+ ["2028-01-03T02:00:00Z", "popup.status.estimatedPeak"],
+]) {
+ context.nowMs=Date.parse(time)
+ assert.equal(String(context.tooltipLabel(Peak.status(context.nowMs))),expected)
+}
+for (const lang of [en,fa]) for (const key of ["tooltip.countdownPeak","tooltip.countdownOffpeak"]) {
+ assert.ok(lang[key] && !lang[key].includes("\n") && lang[key].includes("%1") && lang[key].includes("%2"))
+}
+assert.ok(qml.includes('readonly property string tooltipText: tooltipLabel(peakState)'))
+console.log("4 minimal hover cases and one-line bilingual templates passed")

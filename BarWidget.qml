@@ -212,7 +212,15 @@ BarWidget {
     if(s.peak) return strings.t("popup.peakUntil").arg(formatDayClock(s.windowEndMs)).arg(durationText(s.windowEndMs))
     return s.nextStartMs>0?strings.t("popup.nextPeak").arg(formatDayClock(s.nextStartMs)).arg(durationText(s.nextStartMs)):strings.t("calendar.noNext")
   }
-  readonly property string tooltipText: currentStatusLabel(peakState)+" · "+popupStatus+"\n"+zoneNote()+"\n"+calendarNote(peakState)
+  // Hover is a single glance; exact times, zone and calendar details live in the popup.
+  function tooltipLabel(s) {
+    var label=currentStatusLabel(s)
+    var target=s.peak?s.windowEndMs:s.nextStartMs
+    if (!(target>nowMs) || !(s.peak?s.canWarnEnd:s.canWarnStart)) return label
+    return strings.t(s.peak?"tooltip.countdownPeak":"tooltip.countdownOffpeak")
+      .arg(label).arg(durationText(target))
+  }
+  readonly property string tooltipText: tooltipLabel(peakState)
 
   Timer {
     id: minuteTick

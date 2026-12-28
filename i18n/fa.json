@@ -1,6 +1,6 @@
 {
-  "tooltip.peak": "دیپ‌سیک: اوج مصرف · پایان %1 (%2 مانده)",
-  "tooltip.offpeak": "دیپ‌سیک: خارج از اوج · اوج بعدی %1 (تا %2 دیگر)",
+  "tooltip.countdownPeak": "%1 · %2 مانده",
+  "tooltip.countdownOffpeak": "%1 · %2 تا اوج",
   "duration.hoursMinutes": "%1 ساعت و %2 دقیقه",
   "duration.hours": "%1 ساعت",
   "duration.minutes": "%1 دقیقه",

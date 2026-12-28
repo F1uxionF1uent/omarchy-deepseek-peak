@@ -1,6 +1,6 @@
 {
-  "tooltip.peak": "DeepSeek: peak hours · ends %1 (%2 left)",
-  "tooltip.offpeak": "DeepSeek: off-peak · next peak %1 (in %2)",
+  "tooltip.countdownPeak": "%1 · %2 left",
+  "tooltip.countdownOffpeak": "%1 · %2 to peak",
   "duration.hoursMinutes": "%1h %2m",
   "duration.hours": "%1h",
   "duration.minutes": "%1m",
