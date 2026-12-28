@@ -50,19 +50,20 @@ BarWidget {
     var state = Peak.status(now)
     function near(targetMs, mins) { return Math.abs(targetMs - now) <= mins * 60 * 1000 + 45000 && now < targetMs }
     // Warn before peak starts.
-    if (!state.peak && state.nextStartMs > 0) {
+    if (!state.peak && state.canWarnStart && state.nextStartMs > 0) {
       if (near(state.nextStartMs, 10)) fire("start-10:" + state.nextStartMs, strings.t("notify.title"), strings.t("notify.startIn10").arg(formatClock(state.nextStartMs)))
       if (near(state.nextStartMs, 5))  fire("start-5:"  + state.nextStartMs, strings.t("notify.title"), strings.t("notify.startIn5").arg(formatClock(state.nextStartMs)))
     }
     // Warn before peak ends.
-    if (state.peak && state.windowEndMs > 0) {
+    if (state.peak && state.canWarnEnd && state.windowEndMs > 0) {
       if (near(state.windowEndMs, 10)) fire("end-10:" + state.windowEndMs, strings.t("notify.title"), strings.t("notify.endIn10").arg(formatClock(state.windowEndMs)))
       if (near(state.windowEndMs, 5))  fire("end-5:"  + state.windowEndMs, strings.t("notify.title"), strings.t("notify.endIn5").arg(formatClock(state.windowEndMs)))
     }
   }
 
   function formatClock(ms) {
-    return Qt.locale(Commons.I18n.formatLocale).toString(new Date(ms), "HH:mm")
+    var t = Peak.tehranClock(ms)
+    return Qt.locale(Commons.I18n.formatLocale).toString(new Date(2000, 0, 1, t.hour, t.minute), "HH:mm")
   }
 
   function formatDayClock(ms) {
@@ -88,16 +89,34 @@ BarWidget {
     return strings.t("duration.minutes").arg(num(rest))
   }
 
+  function currentStatusLabel(s) {
+    if (s.calendarStatus !== "official")
+      return s.peak ? strings.t("popup.status.estimatedPeak") : strings.t("popup.status.estimatedOffpeak")
+    return s.peak ? strings.t("popup.status.peak") : strings.t("popup.status.offpeak")
+  }
+
+  function calendarNote(s) {
+    if (s.calendarStatus === "unavailable" || (!s.peak && s.nextStartCalendarStatus === "unavailable"))
+      return strings.t("calendar.unavailable")
+    if (s.calendarStatus === "forecast" || (!s.peak && s.nextStartCalendarStatus === "forecast"))
+      return strings.t("calendar.forecast")
+    if (s.holiday) return strings.t("calendar.holiday")
+    return strings.t("calendar.official")
+  }
+
   readonly property string tooltipText: {
     var s = root.peakState
-    if (s.peak) return strings.t("tooltip.peak").arg(formatClock(s.windowEndMs)).arg(durationText(s.windowEndMs))
-    return strings.t("tooltip.offpeak").arg(formatDayClock(s.nextStartMs)).arg(durationText(s.nextStartMs))
+    var text = s.peak ? strings.t("tooltip.peak").arg(formatClock(s.windowEndMs)).arg(durationText(s.windowEndMs))
+      : s.nextStartMs > 0 ? strings.t("tooltip.offpeak").arg(formatDayClock(s.nextStartMs)).arg(durationText(s.nextStartMs))
+      : strings.t("calendar.noNext")
+    return text + " · " + calendarNote(s)
   }
 
   readonly property string popupStatus: {
     var s = root.peakState
     if (s.peak) return strings.t("popup.peakUntil").arg(formatClock(s.windowEndMs)).arg(durationText(s.windowEndMs))
-    return strings.t("popup.nextPeak").arg(formatDayClock(s.nextStartMs)).arg(durationText(s.nextStartMs))
+    return s.nextStartMs > 0 ? strings.t("popup.nextPeak").arg(formatDayClock(s.nextStartMs)).arg(durationText(s.nextStartMs))
+      : strings.t("calendar.noNext")
   }
 
   readonly property string tehranSchedule: {
@@ -143,7 +162,7 @@ BarWidget {
       DeepSeekIcon {
         filled: root.isPeak
         color: root.foreground
-        opacity: root.isPeak ? 1 : 0.72
+        opacity: root.peakState.calendarStatus !== "official" ? 0.45 : (root.isPeak ? 1 : 0.72)
       }
     }
     onPressed: function(mouseButton) {
@@ -175,7 +194,7 @@ BarWidget {
           anchors.verticalCenter: parent.verticalCenter
           filled: root.isPeak
           color: root.isPeak ? Commons.Color.accent : root.popupText
-          opacity: root.isPeak ? 1 : 0.8
+          opacity: root.peakState.calendarStatus !== "official" ? 0.45 : (root.isPeak ? 1 : 0.8)
         }
 
         Column {
@@ -193,7 +212,7 @@ BarWidget {
 
           Text {
             textFormat: Text.PlainText
-            text: (root.isPeak ? strings.t("popup.status.peak") : strings.t("popup.status.offpeak"))
+            text: root.currentStatusLabel(root.peakState)
               + " · " + root.popupStatus
             color: root.isPeak ? Commons.Color.accent : root.popupMuted
             font.family: Style.font.family
@@ -233,7 +252,7 @@ BarWidget {
         textFormat: Text.PlainText
         width: parent.width
         wrapMode: Text.WordWrap
-        text: strings.t("popup.utc")
+        text: root.calendarNote(root.peakState) + "\n" + strings.t("popup.utc")
         color: root.popupMuted
         font.family: Style.font.family
         font.pixelSize: Style.font.caption

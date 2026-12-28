@@ -10,12 +10,19 @@
   "popup.peakUntil": "Ends at %1 · %2 left",
   "popup.nextPeak": "Next peak %1 · in %2",
   "popup.scheduleTitle": "Schedule (Tehran time)",
-  "popup.weekdays": "Mon–Fri",
+  "popup.weekdays": "Mon–Fri, except Chinese public holidays",
   "popup.rangeJoin": "%1 and %2",
-  "popup.utc": "UTC: Mon–Fri, 01:00–04:00 and 06:00–10:00",
+  "popup.utc": "UTC: Mon–Fri, except Chinese public holidays, 01:00–04:00 and 06:00–10:00",
   "notify.title": "DeepSeek peak hours",
   "notify.startIn10": "Peak hours start in 10 minutes (%1).",
   "notify.startIn5": "Peak hours start in 5 minutes (%1).",
   "notify.endIn10": "Peak hours end in 10 minutes (%1).",
-  "notify.endIn5": "Peak hours end in 5 minutes (%1)."
+  "notify.endIn5": "Peak hours end in 5 minutes (%1).",
+  "calendar.official": "Annual holiday calendar confirmed; schedule, not live pricing",
+  "calendar.holiday": "Chinese public holiday · off-peak all day",
+  "calendar.forecast": "Estimate only · annual holiday schedule not announced; warnings paused for forecast windows",
+  "calendar.unavailable": "Calendar unavailable · weekly estimate only; verify pricing before use",
+  "calendar.noNext": "No next peak window found",
+  "popup.status.estimatedPeak": "Estimated peak",
+  "popup.status.estimatedOffpeak": "Estimated off-peak"
 }
