@@ -33,9 +33,9 @@ Know the reference pricing window before you start a long AI session.
 
 ## Preview
 
-![Original 1.0.0 desktop screenshot](preview.png)
+<img src="assets/bar-preview.png" width="280" alt="Actual 1.2.0 Omarchy bar preview, off-peak whale icon">
 
-Original version 1.0.0 desktop screenshot; the new visuals and controls are described above. The generated cover is not a representation of the running UI.
+Actual 1.2.0 bar-render check using Omarchy’s preview tool. [Original desktop screenshot (1.0.0)](preview.png). The generated cover is not a representation of the running UI.
 
 ## Install
 

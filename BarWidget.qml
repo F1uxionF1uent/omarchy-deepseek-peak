@@ -137,6 +137,17 @@ BarWidget {
     return strings.t("clock.dayTime").arg(locale.dayName(p.weekday, Locale.ShortFormat))
       .arg(digits(p.year,4)+"-"+digits(p.month,2)+"-"+digits(p.day,2)).arg(formatClock(ms)).arg(formatOffset(p))
   }
+  function sameWallDate(a,b) {
+    return a && b && a.year===b.year && a.month===b.month && a.day===b.day && a.offset===b.offset
+  }
+  function windowLabel(win) {
+    var a=wall(win.startMs), b=wall(win.endMs)
+    if (sameWallDate(a,b))
+      return strings.t(win.confidence==="official"?"windows.compact":"windows.compactEstimated")
+        .arg(formatDayClock(win.startMs)).arg(formatClock(win.endMs))
+    return strings.t(win.confidence==="official"?"windows.range":"windows.estimated")
+      .arg(formatDayClock(win.startMs)).arg(formatDayClock(win.endMs))
+  }
   function durationText(targetMs) {
     var mins=Peak.minutesUntil(targetMs, nowMs)
     var days=Math.floor(mins/1440), hours=Math.floor((mins%1440)/60), rest=mins%60
@@ -240,10 +251,18 @@ BarWidget {
     contentWidth: popup.fittedContentWidth(Style.space(365))
     contentHeight: popup.fittedContentHeight(column.implicitHeight)
 
-    Column {
-      id: column
+    Flickable {
+      id: panelScroll
       width: parent.width
-      spacing: Style.space(7)
+      contentWidth: width
+      height: Math.min(column.implicitHeight,parent.height)
+      contentHeight: column.implicitHeight
+      clip: true
+      boundsBehavior: Flickable.StopAtBounds
+      Column {
+      id: column
+      width: panelScroll.width
+      spacing: Style.space(6)
       Row {
         spacing: Style.space(10)
         DeepSeekIcon {
@@ -304,7 +323,7 @@ BarWidget {
       }
       Text {
         width:parent.width; textFormat: Text.PlainText; wrapMode: Text.WordWrap
-        text: strings.t("timeline.legend").arg(root.formatDayClock(root.nowMs)).arg(root.formatDayClock(root.nowMs+86400000))
+        text: strings.t("timeline.legend").arg(root.formatClock(root.nowMs)).arg(root.formatClock(root.nowMs+86400000))
         color: root.popupMuted; font.family: Style.font.family; font.pixelSize: Style.font.caption
       }
       Text {
@@ -317,8 +336,7 @@ BarWidget {
           required property var modelData
           width: column.width; wrapMode: Text.WordWrap; textFormat: Text.PlainText
           color: root.popupText; font.family: Style.font.family; font.pixelSize: Style.font.caption
-          text: strings.t(modelData.confidence==="official"?"windows.range":"windows.estimated")
-            .arg(root.formatDayClock(modelData.startMs)).arg(root.formatDayClock(modelData.endMs))
+          text: root.windowLabel(modelData)
         }
       }
       Rectangle { width: parent.width; height: Math.max(1, Style.space(1)); color: Util.alpha(root.popupText,0.12) }
@@ -329,8 +347,11 @@ BarWidget {
         value: root.selectedZone===null?"":root.selectedZone
         onChanged: function(value) { if(Zone.resolveZone(value,root.zones)!==null) root.saveSetting("timezone",value) }
       }
-      Dropdown {
+      Row {
         width: parent.width
+        spacing: Style.space(6)
+      Dropdown {
+        width: (parent.width-parent.spacing)*0.62
         label: strings.t("alerts.title")
         value: root.alertMode
         options: [
@@ -342,16 +363,18 @@ BarWidget {
         onChanged: function(value) { root.saveSetting("alerts",Zone.alertMode(value)) }
       }
       Dropdown {
-        width: parent.width
+        width: (parent.width-parent.spacing)*0.38
         label: strings.t("clock.title")
         value: root.clockFormat
         options: [{value:"24h",label:strings.t("clock.24h")},{value:"12h",label:strings.t("clock.12h")}]
         onChanged: function(value) { root.saveSetting("clockFormat",Zone.clockFormat(value)) }
       }
+      }
       Text {
         width: parent.width; wrapMode: Text.WordWrap; textFormat: Text.PlainText
         color: root.popupMuted; font.family: Style.font.family; font.pixelSize: Style.font.caption
         text: root.calendarNote(root.peakState)+"\n"+strings.t("popup.utc")
+      }
       }
     }
   }
