@@ -2,15 +2,19 @@
   "schemaVersion": 1,
   "id": "f1uxionf1uent.deepseek-peak",
   "name": "DeepSeek Peak Hours",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "f1uxionf1uent",
   "license": "MIT",
-  "description": "DeepSeek whale icon in the bar: filled during peak hours and outlined off-peak, with the schedule in a popup.",
-  "kinds": ["bar-widget"],
-  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "description": "DeepSeek reference pricing clock with worldwide time zones, holiday-aware timeline and configurable alerts.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
   "barWidget": {
     "displayName": "DeepSeek Peak Hours",
-    "description": "Filled DeepSeek icon during peak hours, outline off-peak.",
+    "description": "Peak/off-peak status, next windows and global display zones.",
     "category": "Info",
     "allowMultiple": false,
     "defaultSection": "centerEnd"

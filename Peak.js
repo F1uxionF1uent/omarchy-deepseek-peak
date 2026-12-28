@@ -189,6 +189,22 @@ function windowsAround(nowMs) {
   return windows
 }
 
+// Ordered windows regardless of the display zone; include a current window.
+function upcoming(nowMs, count) {
+  return windowsAround(nowMs).filter(function(w) {return w.endMs > nowMs}).slice(0,count)
+}
+// Clip absolute elapsed time; unlike a local-midnight calendar grid this remains
+// correct across DST gaps, folds, and local date changes.
+function rollingSegments(nowMs, hours) {
+  var span = hours*3600000, end = nowMs+span
+  return windowsAround(nowMs).filter(function(w) {return w.startMs<end && w.endMs>nowMs})
+    .map(function(w) {return {
+      start: (Math.max(nowMs,w.startMs)-nowMs)/span,
+      length: (Math.min(end,w.endMs)-Math.max(nowMs,w.startMs))/span,
+      confidence:w.confidence
+    }})
+}
+
 function status(nowMs) {
   var windows = windowsAround(nowMs)
   var current = null
@@ -263,6 +279,8 @@ if (typeof module !== "undefined") {
     UTC_WINDOWS_MIN: UTC_WINDOWS_MIN,
     windowsAround: windowsAround,
     status: status,
+    upcoming: upcoming,
+    rollingSegments: rollingSegments,
     tehranWeekday: tehranWeekday,
     msUntilNextMinute: msUntilNextMinute,
     minutesUntil: minutesUntil,
